@@ -24,12 +24,12 @@
 
         BrowserBack {
             bindings = <&mkp MB4>;
-            key-positions = <19 20>;
+            key-positions = <18 32>;
         };
 
         BrowserForward {
             bindings = <&mkp MB5>;
-            key-positions = <20 21>;
+            key-positions = <19 33>;
         };
 
         Layer1 {
@@ -40,6 +40,16 @@
         Layer2 {
             bindings = <&mo 2>;
             key-positions = <48 49>;
+        };
+
+        kana {
+            bindings = <&kp INT_KANA>;
+            key-positions = <32 33>;
+        };
+
+        eisu {
+            bindings = <&kp INTERNATIONAL_1>;
+            key-positions = <28 29>;
         };
     };
 
@@ -59,11 +69,11 @@
 
         layer_0 {
             bindings = <
-&none      &none  &none  &none  &none  &none                             &none                 &none  &none      &none         &none                        &none
-&kp LANG2  &kp Q  &kp W  &kp E  &kp R  &kp T                             &kp Y                 &kp U  &kp I      &kp O         &kp P                        &kp LANG1
-&kp TAB    &kp A  &kp S  &kp D  &kp F  &kp G            &none  &none     &kp H                 &kp J  &kp K      &kp L         &mt_balanced LCTRL MINUS     &kp RIGHT_SHIFT
-&kp ESC    &kp Z  &kp X  &kp C  &kp V  &kp B            &none  &none     &kp N                 &kp M  &kp COMMA  &kp PERIOD    &mt_balanced LEFT_ALT SLASH  &kp LEFT_GUI
-&none      &none  &none  &none  &mo 1  &lt 3 LS(SPACE)  &mo 2  &kp BSPC  &mt LEFT_SHIFT ENTER  &none  &none      &bt BT_SEL 0  &bt BT_SEL 1                 &bt BT_SEL 2
+&none      &none  &none  &none  &none  &none                               &none                 &none  &none      &none         &none                        &none
+&kp LANG2  &kp Q  &kp W  &kp E  &kp R  &kp T                               &kp Y                 &kp U  &kp I      &kp O         &kp P                        &kp LANG1
+&kp TAB    &kp A  &kp S  &kp D  &kp F  &kp G              &none  &none     &kp H                 &kp J  &kp K      &kp L         &mt_balanced LCTRL MINUS     &kp RIGHT_SHIFT
+&kp ESC    &kp Z  &kp X  &kp C  &kp V  &kp B              &none  &none     &kp N                 &kp M  &kp COMMA  &kp PERIOD    &mt_balanced LEFT_ALT SLASH  &kp LEFT_GUI
+&none      &none  &none  &none  &mo 1  &lt (3) LS(SPACE)  &mo 2  &kp BSPC  &mt LEFT_SHIFT ENTER  &none  &none      &bt BT_SEL 0  &bt BT_SEL 1                 &bt BT_SEL 2
             >;
         };
 
