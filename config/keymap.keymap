@@ -4,55 +4,6 @@
 #include <dt-bindings/zmk/pointing.h>
 
 / {
-    combos {
-        compatible = "zmk,combos";
-
-        LeftClick {
-            bindings = <&mkp MB1>;
-            key-positions = <33 34>;
-        };
-
-        RightClick {
-            bindings = <&mkp MB2>;
-            key-positions = <34 35>;
-        };
-
-        WheelClick {
-            bindings = <&mkp MB3>;
-            key-positions = <33 35>;
-        };
-
-        BrowserBack {
-            bindings = <&mkp MB4>;
-            key-positions = <18 32>;
-        };
-
-        BrowserForward {
-            bindings = <&mkp MB5>;
-            key-positions = <19 33>;
-        };
-
-        Layer1 {
-            bindings = <&mo 1>;
-            key-positions = <47 48>;
-        };
-
-        Layer2 {
-            bindings = <&mo 2>;
-            key-positions = <48 49>;
-        };
-
-        kana {
-            bindings = <&kp LANG1>;
-            key-positions = <32 33>;
-        };
-
-        eisu {
-            bindings = <&kp LANG2>;
-            key-positions = <28 29>;
-        };
-    };
-
     behaviors {
         mt_balanced: mt_balanced {
             compatible = "zmk,behavior-hold-tap";
