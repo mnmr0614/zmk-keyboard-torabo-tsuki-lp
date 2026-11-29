@@ -43,12 +43,12 @@
         };
 
         kana {
-            bindings = <&kp INT_KANA>;
+            bindings = <&kp LANG1>;
             key-positions = <32 33>;
         };
 
         eisu {
-            bindings = <&kp INTERNATIONAL_1>;
+            bindings = <&kp LANG2>;
             key-positions = <28 29>;
         };
     };
