@@ -25,3 +25,25 @@ config ZMK_INPUT_PROCESSOR_SCROLL_INERTIA
     bool "Enable inertia scrolling input processor for REL_X/Y trackpads"
     default y
     depends on ZMK_POINTING
+
+config TORABO_POINTER_KEYS
+    bool "Use F16-F24 as mouse buttons and scroll keys"
+    default y if SHIELD_TORABO_TSUKI_LP_LEFT || SHIELD_TORABO_TSUKI_LP_RIGHT
+    depends on ZMK_POINTING && (!ZMK_SPLIT || ZMK_SPLIT_ROLE_CENTRAL)
+    depends on DT_HAS_ZMK_BEHAVIOR_MOUSE_KEY_PRESS_ENABLED
+    depends on DT_HAS_ZMK_BEHAVIOR_INPUT_TWO_AXIS_ENABLED
+    help
+      F16 left click, F17 right click, F18 middle click, F19 back, F20 forward,
+      F21/F22/F23/F24 scroll up/down/left/right. The F keys themselves are no
+      longer sent to the host unless combined with a modifier, as in LC(F16).
+
+config TORABO_POINTER_KEYS_SCROLL_SPEED
+    int "Scroll speed of F21-F24"
+    default 160 if ZMK_POINTING_SMOOTH_SCROLLING
+    default 10
+    range 1 32767
+    depends on TORABO_POINTER_KEYS
+    help
+      Wheel units per second while the key is held. With smooth scrolling and a
+      host that uses the full resolution multiplier, 16 units are one notch, so
+      160 is 10 notches per second. Without it one unit is one notch.

@@ -10,3 +10,8 @@ if(CONFIG_ZMK_INPUT_PROCESSOR_SCROLL_INERTIA)
   zephyr_library_named(zmk-input-processor-scroll-inertia)
   zephyr_library_sources(src/input_processor_scroll_inertia.c)
 endif()
+
+# Must go into `app`, not a module library: see the listener-order note in the file.
+if(CONFIG_TORABO_POINTER_KEYS)
+  target_sources(app PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/pointer_keys.c)
+endif()
