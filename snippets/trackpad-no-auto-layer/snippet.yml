@@ -1,0 +1,3 @@
+name: trackpad-no-auto-layer
+append:
+  EXTRA_DTC_OVERLAY_FILE: trackpad-no-auto-layer.overlay

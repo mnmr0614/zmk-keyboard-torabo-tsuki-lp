@@ -1,0 +1,10 @@
+/*
+ * torabo-trackpad-live turns layer 1 on for 500 ms whenever the left trackpad
+ * moves, assuming layer 1 is a mouse layer. Here layer 1 holds symbols, so keys
+ * pressed right after a swipe came out wrong. Same chain, minus zip_temp_layer.
+ *
+ * List this snippet AFTER torabo-trackpad-live in build.yaml.
+ */
+&pointing_device_split_listener {
+    input-processors = <&tp_pointer_left>, <&tp_keys_left>;
+};
