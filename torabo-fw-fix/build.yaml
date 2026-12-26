@@ -1,0 +1,12 @@
+include:
+  - board: bmp_boost
+    shield: torabo_tsuki_lp_right
+    snippet: "studio-rpc-usb-uart split-central input-trackball input-listener input-split-listener torabo-trackpad-live trackpad-no-auto-layer torabo-trackball trackball-no-auto-layer torabo-caps torabo-rpc-tunnel torabo-timing torabo-macros torabo-combos torabo-reserved-layers"
+    cmake-args: -DDTS_EXTRA_CPPFLAGS="-DTORABO_TP_LIVE=2;-DTORABO_RESERVED_LAYERS=5;-DTORABO_RL_KEYS=66"
+    artifact-name: torabo_tsuki_lp_right_central
+  - board: bmp_boost
+    shield: torabo_tsuki_lp_left
+    snippet: "studio-rpc-usb-uart input-trackpad-mini input-split torabo-timing-split"
+    artifact-name: torabo_tsuki_lp_left_peripheral
+  - board: bmp_boost
+    shield: settings_reset

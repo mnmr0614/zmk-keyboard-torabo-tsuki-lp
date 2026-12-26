@@ -1,0 +1,94 @@
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/pointing.h>
+
+/*
+ * Scroll keys (F21-F24): report every 8 ms instead of 16 ms. At the default
+ * speed of 125 that is exactly one wheel unit per report, so steps are even.
+ */
+&msc {
+    trigger-period-ms = <8>;
+};
+
+/*
+ * Dynamic macros exist only in the right (central) build, which is the half that
+ * runs the keymap. The left build has no &dmac, so the key is &none there.
+ */
+#ifdef TORABO_TSUKI_LP_RIGHT
+#define MACRO(slot) &dmac slot
+#else
+#define MACRO(slot) &none
+#endif
+
+/ {
+    behaviors {
+        mt_balanced: mt_balanced {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <150>;
+            bindings = <&kp>, <&kp>;
+        };
+    };
+
+    keymap {
+        compatible = "zmk,keymap";
+
+        layer_0 {
+            display-name = "0: BASE";
+            bindings = <
+&none  &none  &none  &none                     &none                &none                       &none      &none      &none  &none      &none    &none
+&kp Q  &kp W  &kp E  &kp R                     &kp T                &none                       &none      &kp Y      &kp U  &kp I      &kp O    &kp P
+&kp A  &kp S  &kp D  &kp F                     &kp G                &none      &none  &none     &none      &kp H      &kp J  &kp K      &kp L    &kp MINUS
+&kp Z  &kp X  &kp C  &kp V                     &mt_balanced LCMD B  &kp LSHFT  &none  &kp RGUI  &kp RCTRL  &kp N      &kp M  &kp COMMA  &kp DOT  &lt 4 FSLH
+&none  &mo 1  &mo 2  &mt_balanced LSHFT SPACE  &kp LALT             &kp LCTRL  &none  &kp RALT  &kp RSHFT  &lt 3 RET  &none  &none      &none    &none
+            >;
+        };
+
+        layer_1 {
+            display-name = "1: SYMBOLS";
+            bindings = <
+&trans      &trans      &trans         &trans        &trans         &trans                  &trans  &trans      &trans        &trans        &trans         &trans
+&kp LS(N7)  &kp LS(N2)  &kp LS(COMMA)  &kp LS(DOT)   &kp LS(EQUAL)  &trans                  &trans  &kp INT3    &kp LS(N8)    &kp LS(N9)    &kp LS(MINUS)  &kp LS(N5)
+&kp LBKT    &kp LS(N4)  &kp LS(FSLH)   &kp LS(N1)    &kp LS(LBKT)   &trans  &trans  &trans  &trans  &kp LS(N3)  &kp RBKT      &kp NUHS      &kp LS(SEMI)   &kp MINUS
+&kp SEMI    &kp EQUAL   &kp LS(N6)     &kp LS(INT3)  &kp LS(INT1)   &trans  &trans  &trans  &trans  &kp SQT     &kp LS(RBKT)  &kp LS(NUHS)  &kp LS(SQT)    &kp FSLH
+&trans      &trans      &trans         &trans        &trans         &trans  &trans  &trans  &trans  &trans      &trans        &trans        &trans         &trans
+            >;
+        };
+
+        layer_2 {
+            display-name = "2: NUM";
+            bindings = <
+&trans      &trans           &trans         &trans        &trans        &trans                  &trans  &trans      &trans  &trans  &trans  &trans
+&kp N1      &kp N2           &kp N3         &kp N4        &kp N5        &trans                  &trans  &kp N6      &kp N7  &kp N8  &kp N9  &kp N0
+&kp LG(N1)  &kp LG(N2)       &kp LG(N3)     &kp LG(N4)    &kp LG(N5)    &trans  &trans  &trans  &trans  &kp LS(N3)  &kp N4  &kp N5  &kp N6  &kp MINUS
+&trans      &kp C_AC_SEARCH  &kp C_AL_CALC  &kp C_VOL_DN  &kp C_VOL_UP  &trans  &trans  &trans  &trans  &kp SQT     &kp N1  &kp N2  &kp N3  &kp FSLH
+&trans      &trans           &trans         &trans        &trans        &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans
+            >;
+        };
+
+        layer_3 {
+            display-name = "3: FUN/NAV";
+            bindings = <
+&trans    &trans      &trans    &trans     &trans           &trans                  &trans  &trans    &trans    &trans   &trans    &trans
+&kp F1    &kp F2      &kp F3    &kp F4     &kp F5           &trans                  &trans  &kp F6    &kp F7    &kp F8   &kp F9    &kp F10
+&kp F11   &kp F12     &kp F13   &kp F14    &kp F15          &trans  &trans  &trans  &trans  &kp BSPC  &kp LEFT  &kp UP   &kp DOWN  &kp RIGHT
+MACRO(0)  &kp K_MENU  &kp CAPS  &kp PSCRN  &kp PAUSE_BREAK  &trans  &trans  &trans  &trans  &kp DEL   &kp F23   &kp F21  &kp F22   &kp F24
+&trans    &trans      &trans    &trans     &trans           &trans  &trans  &trans  &trans  &trans    &trans    &trans   &trans    &trans
+            >;
+        };
+
+        layer_4 {
+            display-name = "4: SETTINGS";
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans                  &trans  &trans        &trans          &trans        &trans        &trans
+&trans  &trans  &trans  &trans  &trans  &trans                  &trans  &bt BT_SEL 0  &bt BT_SEL 1    &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &bt BT_CLR    &bt BT_CLR_ALL  &trans        &trans        &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &none         &trans          &trans        &trans        &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans        &trans          &trans        &trans        &trans
+            >;
+        };
+    };
+};
