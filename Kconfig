@@ -39,11 +39,12 @@ config TORABO_POINTER_KEYS
 
 config TORABO_POINTER_KEYS_SCROLL_SPEED
     int "Scroll speed of F21-F24"
-    default 160 if ZMK_POINTING_SMOOTH_SCROLLING
+    default 125 if ZMK_POINTING_SMOOTH_SCROLLING
     default 10
     range 1 32767
     depends on TORABO_POINTER_KEYS
     help
       Wheel units per second while the key is held. With smooth scrolling and a
       host that uses the full resolution multiplier, 16 units are one notch, so
-      160 is 10 notches per second. Without it one unit is one notch.
+      125 is about 8 notches per second. Without it one unit is one notch.
+      Reports go out every 8 ms, so use a multiple of 125 for even steps.

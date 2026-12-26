@@ -1,0 +1,3 @@
+name: trackball-no-auto-layer
+append:
+  EXTRA_DTC_OVERLAY_FILE: trackball-no-auto-layer.overlay
